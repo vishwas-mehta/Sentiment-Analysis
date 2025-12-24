@@ -99,10 +99,17 @@ if __name__ == "__main__":
     # Train model
     model, history = train_model(x_train, y_train, x_test, y_test)
     
+    # Save model
+    MODEL_PATH = "sentiment_model.keras"
+    print(f"\nSaving model to {MODEL_PATH}...")
+    model.save(MODEL_PATH)
+    print("Model saved successfully!")
+    
     # Print final results
     print("\n" + "="*50)
     print("Training Complete!")
     print("="*50)
     print(f"Final Training Accuracy: {history.history['accuracy'][-1]:.4f}")
     print(f"Final Validation Accuracy: {history.history['val_accuracy'][-1]:.4f}")
+
 
