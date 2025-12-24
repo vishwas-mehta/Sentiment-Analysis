@@ -33,3 +33,42 @@ Dense(1, Sigmoid)         # Binary output
 - No complexity (easy to explain in interviews)
 - Fast to train
 - Achieves ~85% accuracy
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/vishwas-mehta/Sentiment-Analysis.git
+cd Sentiment-Analysis
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Train the model
+```bash
+python train.py
+```
+
+### Evaluate on test set
+```bash
+python evaluate.py
+```
+
+### Predict on custom reviews
+```bash
+python predict.py
+```
+
+## Training Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Optimizer | Adam |
+| Loss | Binary Cross-Entropy |
+| Epochs | 5 |
+| Batch Size | 32 |
+| Vocabulary Size | 10,000 |
+| Max Sequence Length | 256 |
