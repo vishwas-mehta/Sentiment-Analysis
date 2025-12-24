@@ -87,6 +87,48 @@ def show_confusion_matrix(model, x_test, y_test):
     print(f"Recall: {recall:.4f}")
 
 
+def show_example_predictions(model, x_test, y_test, num_examples=10):
+    """
+    Display sample predictions with confidence scores.
+    
+    Args:
+        model: Trained Keras model
+        x_test: Test features
+        y_test: Test labels
+        num_examples: Number of examples to show
+    """
+    print("\n" + "="*50)
+    print(f"Sample Predictions ({num_examples} examples)")
+    print("="*50)
+    
+    # Get predictions for first N samples
+    samples = x_test[:num_examples]
+    y_pred_prob = model.predict(samples, verbose=0).flatten()
+    
+    # Get word index for decoding
+    word_index = imdb.get_word_index()
+    reverse_word_index = {v: k for k, v in word_index.items()}
+    
+    for i in range(num_examples):
+        # Decode review (first 50 words)
+        decoded_words = []
+        for idx in x_test[i][:50]:
+            if idx >= 3:
+                word = reverse_word_index.get(idx - 3, '?')
+                decoded_words.append(word)
+        review_snippet = ' '.join(decoded_words)[:80] + "..."
+        
+        # Get prediction details
+        confidence = y_pred_prob[i]
+        predicted = "Positive" if confidence > 0.5 else "Negative"
+        actual = "Positive" if y_test[i] == 1 else "Negative"
+        correct = "✓" if (confidence > 0.5) == y_test[i] else "✗"
+        
+        print(f"\n[{i+1}] {correct}")
+        print(f"    Review: \"{review_snippet}\"")
+        print(f"    Actual: {actual} | Predicted: {predicted} ({confidence:.2%})")
+
+
 if __name__ == "__main__":
     # Load test data
     x_test, y_test = load_test_data()
@@ -101,4 +143,6 @@ if __name__ == "__main__":
     
     # Show confusion matrix
     show_confusion_matrix(model, x_test, y_test)
-
+    
+    # Show example predictions
+    show_example_predictions(model, x_test, y_test)
